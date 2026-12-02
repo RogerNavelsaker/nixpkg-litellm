@@ -170,6 +170,7 @@
             pkgs.rustPlatform.cargoSetupHook
             pkgs.rustPlatform.maturinBuildHook
           ];
+          dontCargoUseSystemLibs = true; # nixpkgs 26.11 cargo hook forces aws-lc-sys system mode; build from source
           cargoRoot = "litellm/rust";
           cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
             pname = "litellm";
