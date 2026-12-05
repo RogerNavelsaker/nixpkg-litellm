@@ -3,17 +3,17 @@
     "litellm-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796241615,
-        "narHash": "sha256-96/QvWXg8T+FhVLiTnmrnk0wqklJImNUUV94eIGUuGs=",
+        "lastModified": 1796416697,
+        "narHash": "sha256-iopnXfo275twCutQVbPyvGWExcUjV9WDaQHFFG4723M=",
         "owner": "BerriAI",
         "repo": "litellm",
-        "rev": "acce1a113d2a36fa191446b468dbaa8de5187bc7",
+        "rev": "9188ff7f8306f9be0ccf5f70fd6481d4c80c19ac",
         "type": "github"
       },
       "original": {
         "owner": "BerriAI",
         "repo": "litellm",
-        "rev": "acce1a113d2a36fa191446b468dbaa8de5187bc7",
+        "rev": "9188ff7f8306f9be0ccf5f70fd6481d4c80c19ac",
         "type": "github"
       }
     },
