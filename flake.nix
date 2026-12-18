@@ -115,6 +115,10 @@
       };
 
       upstreamLock = lib.importTOML (litellm-src + "/uv.lock");
+      litellmUi = pkgs.fetchzip {
+        url = "file://${./nix/litellm-dashboard-ui.tar.gz}";
+        hash = "sha256-s4cMkT+wHoq2e0VYM58uuK3qgwPWQPyHDuODxBenCwE=";
+      };
       communityLock = upstreamLock // {
         manifest = upstreamLock.manifest // {
           members = lib.filter (member: member != "litellm-enterprise") upstreamLock.manifest.members;
@@ -186,6 +190,10 @@
           # Upstream's build backend maps litellm/cli to litellm_cli; the maturin hook bypasses it.
           preInstall = (old.preInstall or "") + ''
             ${pkgs.python313}/bin/python .github/packaging/cli_package.py dist/*.whl
+          '';
+          postInstall = (old.postInstall or "") + ''
+            mkdir -p $out/lib/python3.13/site-packages/litellm/proxy/_experimental
+            cp -R ${litellmUi}/. $out/lib/python3.13/site-packages/litellm/proxy/_experimental/out
           '';
         });
       };
