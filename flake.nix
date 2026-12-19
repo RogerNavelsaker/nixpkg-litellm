@@ -38,7 +38,7 @@
     };
 
     litellm-src = {
-      url = "github:BerriAI/litellm/8e455fa16cafadbbad8c3301465bdc7c53c0bd17";
+      url = "github:BerriAI/litellm/262abf4f94f480c68fa062ce63c3765d0ed68903";
       flake = false;
     };
   };
@@ -56,8 +56,8 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
       lib = pkgs.lib;
-      version = "1.114.1";
-      revision = "8e455fa16cafadbbad8c3301465bdc7c53c0bd17";
+      version = "1.114.2";
+      revision = "262abf4f94f480c68fa062ce63c3765d0ed68903";
       # Match Prisma Client Python's generator check to Nixpkgs Prisma 6.19.3.
       prismaEngineVersion = "c2990dca591cba766e3b7ef5d9e8a84796e47ab7";
       communityExtras = [
@@ -398,7 +398,7 @@
         from litellm_proxy_extras import prisma_toolchain
         assert callable(prisma_toolchain.run_prisma)
 
-        assert importlib.metadata.version("litellm") == "1.114.1"
+        assert importlib.metadata.version("litellm") == "1.114.2"
         import litellm
         PY
 
